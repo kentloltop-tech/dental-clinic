@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стоматологическая клиника</title>
+<meta name="claude:search" content="Приложение для стоматологии: расписание врачей по дням, карта пациента с интерактивной зубной формулой, план лечения по этапам, приёмы с услугами из прайса и оплатами, склад материалов, отчёты по выручке и врачам. Тёмный премиальный стиль с ярко-синими акцентами, крупным объёмным зубом и контурным названием клиники, нижнее меню для телефона. Похоже на МИС или CRM для стоматологической клиники.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090d;--bg2:#0c1017;--card:#10151e;--card2:#161d29;--ink:#eef2f8;--mut:#8f9bb1;--line:#1f2735;--blue:#3d8bff;--blue2:#6aa8ff;--bluebg:#0f2040;--coral:#ff6b5e;--coralbg:#2e1414;--in:#0a0e15;--hd:Unbounded,Onest,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.scroll{overflow-x:auto}
+header{position:sticky;top:0;z-index:20;background:rgb(7 9 13/.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:0 max(16px,3vw);padding-top:env(safe-area-inset-top,0px)}
+.hrow{display:flex;align-items:center;gap:18px;min-height:64px;max-width:1440px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo svg{flex:none;width:32px;height:32px}
+.logo h1{font-size:18px;white-space:nowrap}
+.logo small{display:none}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{flex:none;color:var(--mut);text-decoration:none;padding:20px 12px 18px;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent;font-size:15px}
+nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);border-color:var(--blue)}
+.sync{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:#666;display:inline-block}
+.sync.ok i{background:#3ddc84}.sync.loc i{background:#ffb02e}
+.btn{min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:background .15s,border-color .15s}
+.btn:hover{border-color:#334056;background:#1c2433}
+.btn.pri,.btn.wh{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 26px -8px rgb(61 139 255/.65)}
+.btn.pri:hover,.btn.wh:hover{background:var(--blue2);border-color:var(--blue2)}
+a.btn{text-decoration:none;color:inherit}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px;border-radius:10px}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.danger{color:var(--coral)}
+main{padding:20px max(16px,3vw) 60px;max-width:1440px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 18px}
+.bar h2{font-size:clamp(28px,4vw,46px);flex:1 1 240px}
+input,select,textarea{background:var(--in);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:46px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#33425c;box-shadow:0 0 0 3px rgb(61 139 255/.25)}
+input::placeholder,textarea::placeholder{color:#5f6a80}
+input[type=date]{color-scheme:dark}
+textarea{min-height:76px;resize:vertical}
+.bar input,.bar select{width:auto;flex:1 1 180px;max-width:340px}
+label{display:block;font-size:13px;color:var(--mut);font-weight:600}
+label>input,label>select,label>textarea{margin-top:5px;color:var(--ink);font-weight:400}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(90% 100% at 78% 40%,#10285a 0%,#0b1220 45%,#080b11 100%);border:1px solid var(--line);padding:clamp(20px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 28px;margin-bottom:22px;isolation:isolate}
+.eyebrow{color:var(--blue2);font-weight:600;font-size:15px;margin:0 0 12px}
+.eyebrow::first-letter,.days button::first-letter{text-transform:uppercase}
+.hero h2{font-size:clamp(34px,5vw,64px);line-height:1}
+.hero h2 em{font-style:normal;display:block;background:linear-gradient(90deg,#fff,var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#c2cbdb;margin:14px 0 22px;font-size:17px}
+.lead b{color:var(--coral)}
+.hero-art{position:relative;display:grid;place-items:center;min-height:220px}
+.outline{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 clamp(56px,10vw,150px)/.9 var(--hd);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px rgb(255 255 255/.14);white-space:nowrap;z-index:-1;letter-spacing:-.03em}
+.hero-art svg{width:min(260px,70%);height:auto;filter:drop-shadow(0 30px 40px rgb(0 0 0/.55))}
+.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+.kpis div{padding:0 16px;border-left:1px solid var(--line)}
+.kpis div:first-child{border-left:0;padding-left:0}
+.kpis b{display:block;font:700 clamp(20px,2.4vw,30px)/1.15 var(--hd);letter-spacing:-.02em}
+.kpis span{color:var(--mut);font-size:13px}
+.kpis .hot b{color:var(--coral)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stats b{display:block;font:700 clamp(20px,2.4vw,28px)/1.2 var(--hd);letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--mut)}
+.stats .hot b{color:var(--coral)}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);white-space:nowrap}
+.v-plan{--c:#a5aec0}.v-conf{--c:#6aa8ff}.v-came{--c:#ffb44d}.v-done{--c:#3ddc84}.v-noshow{--c:#ff6b5e}.v-cancel{--c:#5f6a80}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--mut);font-weight:600;background:var(--bg2)}
+tbody tr.ln{cursor:pointer}tbody tr.ln:hover{background:var(--card2)}
+td.r,th.r{text-align:right}
+.low{color:var(--coral);font-weight:700}
+.muted{color:var(--mut);font-size:14px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.empty{background:radial-gradient(80% 90% at 50% 0%,#10285a,var(--card) 70%);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,56px);text-align:center;display:grid;gap:14px;justify-items:center}
+.empty h3{font-size:clamp(24px,3.4vw,36px)}.empty p{color:var(--mut);max-width:54ch;margin:0}
+.empty svg{width:150px;height:auto}
+.banner{background:var(--bluebg);border:1px solid rgb(61 139 255/.3);color:#cfe0ff;padding:10px 14px;border-radius:12px;margin-bottom:14px;font-size:14px}
+.loading{padding:80px 0;text-align:center;color:var(--mut)}
+/* schedule */
+.days{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.days button{flex:none;min-width:62px;min-height:64px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:6px 10px;line-height:1.2;font:700 17px var(--hd)}
+.days button small{display:block;font:500 13px Onest;color:var(--mut)}
+.days button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.days button.on small{color:#dbe8ff}
+.dchips{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}
+.dchips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:600;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.dchips button i{font-style:normal;background:var(--card2);border-radius:99px;padding:0 7px;font-size:13px;color:var(--ink)}
+.dchips button.on{background:var(--ink);color:#07090d;border-color:var(--ink)}
+.dchips button.on i{background:var(--blue);color:#fff}
+.sched{display:grid;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:600px}
+.sched .hd{padding:12px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);background:var(--bg2)}
+.sched .hd b{display:block;font:700 15px var(--hd);letter-spacing:-.02em}.sched .hd span{font-size:13px;color:var(--mut)}
+.tcol{position:relative}
+.tm{font-size:12px;color:var(--mut);text-align:right;padding-right:6px;position:absolute;right:0}
+.pcol{position:relative;border-left:1px solid var(--line);cursor:copy;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--s) * 2 - 1px),var(--line) calc(var(--s) * 2 - 1px),var(--line) calc(var(--s) * 2))}
+.ap{position:absolute;left:4px;right:4px;border-radius:12px;padding:5px 9px;font-size:13px;line-height:1.3;overflow:hidden;cursor:pointer;background:color-mix(in srgb,var(--c) 15%,var(--card));border:1px solid color-mix(in srgb,var(--c) 38%,transparent);border-left:3px solid var(--c);text-align:left;color:var(--ink)}
+.ap b{display:block;font-size:14px}
+.ap.v-cancel{opacity:.55;text-decoration:line-through}
+.nowline{position:absolute;left:0;right:0;height:2px;background:var(--coral);z-index:2;pointer-events:none;box-shadow:0 0 8px var(--coral)}
+/* patients */
+.pl{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:18px;align-items:start}
+.plist{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;max-height:calc(100vh - 220px);overflow:auto;position:sticky;top:84px}
+.plist button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:10px 12px;min-height:48px;color:var(--ink)}
+.plist button:hover{background:var(--card2)}
+.plist button.on{background:var(--bluebg);box-shadow:inset 3px 0 0 var(--blue)}
+.plist small{display:block;color:var(--mut);font-size:13px}
+.pc{display:grid;gap:16px}
+.phead{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;background:radial-gradient(80% 120% at 100% 0%,#10285a,var(--card) 65%);border:1px solid var(--line);border-radius:22px;padding:20px}
+.phead h2{font-size:clamp(26px,3.4vw,40px)}
+.allergy{background:var(--coralbg);color:var(--coral);font-weight:700;padding:6px 12px;border-radius:10px;display:inline-block;border:1px solid rgb(255 107 94/.3)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h3{font-size:19px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.odo{display:grid;gap:6px;justify-content:center;min-width:620px}
+.jaw{display:flex;gap:3px;justify-content:center}
+.jaw .mid{width:14px;border-left:2px dashed var(--line);margin:0 4px}
+.tooth{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;padding:3px 2px;border-radius:10px;width:36px;color:var(--ink)}
+.tooth:hover{background:var(--card2)}
+.tooth svg{display:block}
+.tooth .n{font-size:12px;color:var(--mut);font-weight:600}
+.tooth .m{font-size:12px;font-weight:800;min-height:16px;color:var(--c,var(--mut))}
+.tooth.on{background:var(--bluebg)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tools button{border:1px solid var(--line);background:var(--card2);border-radius:99px;padding:6px 12px;min-height:42px;font-size:14px;display:flex;gap:6px;align-items:center}
+.tools button i{width:12px;height:12px;border-radius:50%;background:var(--c);display:inline-block}
+.tools button.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset;font-weight:700}
+.t-ok{--c:#6d7890}.t-c{--c:#ff6b5e}.t-p{--c:#ff4d6d}.t-pt{--c:#e07ad0}.t-f{--c:#6aa8ff}.t-k{--c:#f2c94c}.t-i{--c:#4fd1c5}.t-o{--c:#59627a}.t-r{--c:#c9a273}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;margin-bottom:10px;font-size:14px}
+.hb .t{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:linear-gradient(90deg,#1d4fb3,var(--blue2));border-radius:99px}
+.vb{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid var(--line)}
+.vb div{flex:1;background:linear-gradient(180deg,var(--blue2),#163c8a);border-radius:4px 4px 0 0;min-height:1px}
+.vb div.z{background:var(--line)}
+.vbx{display:flex;gap:3px;font-size:12px;color:var(--mut)}.vbx span{flex:1;text-align:center;overflow:hidden}
+dialog{border:1px solid var(--line);border-radius:22px;padding:0;background:var(--bg2);color:var(--ink);width:min(900px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgb(0 0 0/.7);backdrop-filter:blur(4px)}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg2);z-index:3;flex-wrap:wrap}
+.dh h2{font-size:22px;flex:1}
+.db{padding:18px;display:grid;gap:18px}
+.df{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg2);z-index:3;align-items:center;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.df .sp{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font:700 17px var(--hd);margin-bottom:10px;padding:0;letter-spacing:-.02em}
+.lines td,.lines th{padding:6px}
+.lines input{min-height:42px;padding:6px 8px}
+.x button{width:40px;height:40px;border:0;background:transparent;font-size:22px;color:var(--mut);border-radius:10px}
+.x button:hover{color:var(--coral);background:var(--coralbg)}
+.add{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.add input{flex:1 1 220px;width:auto}
+.tot{display:grid;justify-content:end;gap:4px;text-align:right}
+.tot div{display:flex;gap:24px;justify-content:space-between}
+.tot .big{font:700 32px var(--hd);color:var(--ink);justify-content:flex-end;letter-spacing:-.03em}
+.chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:16px;min-height:46px}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--blue)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#eef2f8;color:#07090d;padding:10px 16px;border-radius:14px;display:none;gap:14px;align-items:center;z-index:60;max-width:calc(100% - 24px);box-shadow:0 10px 30px rgb(0 0 0/.5);font-weight:600}
+#toast.on{display:flex}#toast button{background:none;border:0;color:#1d5fe0;font-weight:800;min-height:36px}
+.tabbar,#fab{display:none}
+.sheet a{display:flex;align-items:center;justify-content:space-between;padding:18px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 22px var(--hd);letter-spacing:-.02em}
+.sheet a::after{content:"→";color:var(--blue2)}
+@media(max-width:860px){
+ nav,#newVisit{display:none}
+ .hrow{min-height:56px;justify-content:space-between}
+ .sync span{display:none}
+ main{padding:14px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgb(9 12 17/.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600;background:none;border:0;min-height:58px;position:relative}
+ .tabbar svg{width:24px;height:24px}
+ .tabbar .on{color:var(--ink)}
+ .tabbar .on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:var(--blue);border-radius:2px}
+ #fab{display:flex;position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:31;width:58px;height:58px;border-radius:20px;border:0;background:var(--blue);color:#fff;font-size:32px;align-items:center;justify-content:center;box-shadow:0 12px 30px -6px rgb(61 139 255/.7)}
+ .hero{grid-template-columns:minmax(0,1fr);padding:20px;border-radius:20px}
+ .hero-art{order:-1;min-height:170px}
+ .hero-art svg{width:150px}
+ .outline{font-size:clamp(48px,17vw,110px)}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}
+ .kpis div:nth-child(3){border-left:0;padding-left:0}
+ .hero .row .btn{flex:1 1 auto}
+ .dchips{display:flex}
+ .sched{min-width:0;grid-template-columns:52px minmax(0,1fr)!important}
+ .sched .hd:not(.act):not(:first-child),.sched .pcol:not(.act){display:none}
+ .pl{grid-template-columns:minmax(0,1fr)}.pl.sel .plist{display:none}
+ .plist{position:static;max-height:none}
+ dialog{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0;border:0}
+ .dh{padding-top:max(14px,env(safe-area-inset-top,0px))}
+ .df .sp{display:none}.df .btn{flex:1 1 30%}
+ .df .btn.pri{flex-basis:100%;order:-1;min-height:52px;font-size:17px}
+ .bar h2{flex-basis:100%;font-size:30px}
+ .bar .btn{flex:1 1 auto}.bar input,.bar select{max-width:none}
+ #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:600px){table{font-size:14px}.stack{background:none;border:0;border-radius:0}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}.stack td{display:flow-root;border:0;padding:2px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td.r{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3d8bff"/><path d="M13 9c-4 0-6 3-6 7 0 3 1.5 5 2.5 8 .9 2.8 1.2 7 3.5 7 2.1 0 2.2-6 4.3-6h1.4c2.1 0 2.2 6 4.3 6 2.3 0 2.6-4.2 3.5-7 1-3 2.5-5 2.5-8 0-4-2-7-6-7-2.5 0-3.6 1.3-5 1.3S15.5 9 13 9z" fill="#fff" transform="translate(2 0)"/></svg>
+      <div><h1 id="shopName">Стоматология</h1><small>Расписание, карты пациентов, план лечения</small></div>
+    </div>
+    <nav id="nav"><a href="#schedule">Расписание</a><a href="#patients">Пациенты</a><a href="#prices">Прайс</a><a href="#stock">Материалы</a><a href="#reports">Отчёты</a><a href="#setup">Настройки</a></nav>
+    <span class="sync" id="sync"><i></i><span>Подключение…</span></span>
+    <button class="btn wh" id="newVisit" type="button">+ Записать пациента</button>
+  </div>
+</header>
+<main><div id="top"></div><div id="bar"></div><div id="view"><div class="loading">Загружаем данные клиники…</div></div></main>
+<nav class="tabbar" id="tabbar" aria-label="Разделы">
+  <a href="#schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Расписание</a>
+  <a href="#patients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Пациенты</a>
+  <a href="#prices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6-10 10-6-6z"/><circle cx="9" cy="9" r="1.5"/></svg>Прайс</a>
+  <a href="#stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Материалы</a>
+  <button type="button" id="moreBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Ещё</button>
+</nav>
+<button id="fab" type="button" aria-label="Записать пациента">+</button>
+<dialog id="more"><div class="dh"><h2>Разделы</h2><button class="btn ghost" type="button" data-mclose aria-label="Закрыть">✕</button></div><div class="db sheet"><a href="#reports" data-mclose>Отчёты</a><a href="#setup" data-mclose>Настройки</a></div></dialog>
+<dialog id="vd"></dialog><dialog id="pd"></dialog><dialog id="sd"></dialog>
+<div id="toast" role="status"><span></span><button type="button">Отменить</button></div>
+<datalist id="priceList"></datalist><datalist id="patList"></datalist>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.').replace(/\s/g,''));return isFinite(n)?n:0};
+const rub=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Math.round(n||0))+'\u00a0₽';
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pISO=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fdd=s=>s?pISO(s).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'';
+const digits=s=>String(s||'').replace(/\D/g,'');
+const clone=o=>JSON.parse(JSON.stringify(o));
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const toMin=s=>{const[a,b]=String(s||'0:0').split(':').map(Number);return a*60+(b||0)};
+const age=b=>{if(!b)return '';const d=pISO(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a>=0&&a<130?a:''};
+const yrs=a=>a===''?'':a+' '+(a%10===1&&a%100!==11?'год':a%10>=2&&a%10<=4&&(a%100<12||a%100>14)?'года':'лет');
+const VS=[['plan','Записан'],['conf','Подтвердил'],['came','Пришёл'],['done','Приём завершён'],['noshow','Не пришёл'],['cancel','Отменён']];
+const VN=Object.fromEntries(VS);
+const TS=[['ok','Здоров',''],['c','Кариес','C'],['p','Пульпит','P'],['pt','Периодонтит','Pt'],['f','Пломба','П'],['k','Коронка','К'],['i','Имплант','И'],['r','Корень','R'],['o','Отсутствует','О']];
+const TN=Object.fromEntries(TS.map(t=>[t[0],t]));
+const UP=[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],LO=[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+const DEF={name:'Стоматология',docs:[{n:'Соколова Е. В.',spec:'Терапевт'},{n:'Ким А. С.',spec:'Хирург-имплантолог'},{n:'Белов Д. Н.',spec:'Ортопед'},{n:'Морозова Т. И.',spec:'Гигиенист'}],chairs:['Кабинет 1','Кабинет 2','Кабинет 3'],open:9,close:21,slot:30};
+const S={patients:{},visits:{},prices:{},stock:{},cfg:clone(DEF)};
+const COLS=['patients','visits','prices','stock'];
+let mode='wait',db=null,view='schedule',ro=false;
+const loaded={};
+const ui={day:iso(new Date()),pid:null,pq:'',tool:'c',tooth:null,sq:'',per:'m',prq:''};
+
+/* storage */
+const LK='dental-v1';
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
+const queue={};
+const write=(p,fn)=>{queue[p]=(queue[p]||Promise.resolve()).then(fn).catch(fail)};
+function fail(e){const c=e&&e.code;if(c==='invalid_argument'&&!ro){ro=true;toast('У вас доступ только на просмотр — изменения не сохраняются');setSync()}else if(c==='quota_exceeded')toast('База заполнена: удалите старые записи');else toast('Не удалось сохранить: '+(e&&e.message||'ошибка соединения'))}
+function put(col,id,data){if(col==='cfg')S.cfg=data;else S[col][id]=data;render();if(mode==='db')write(col+'/'+id,()=>(col==='cfg'?db.doc('config/main'):db.collection(col).doc(id)).set(data));else if(mode==='local')saveLocal()}
+function del(col,id){delete S[col][id];render();if(mode==='db')write(col+'/'+id,()=>db.collection(col).doc(id).delete());else if(mode==='local')saveLocal()}
+function setSync(){const el=$('#sync');el.className='sync '+(mode==='db'?'ok':mode==='local'?'loc':'');el.querySelector('span').textContent=mode==='db'?(ro?'Только просмотр':'Общая база'):mode==='local'?'Только в этом браузере':'Подключение…'}
+function startLocal(){mode='local';try{const d=JSON.parse(localStorage.getItem(LK)||'null');if(d){COLS.forEach(c=>S[c]=d[c]||{});S.cfg={...clone(DEF),...d.cfg}}}catch(e){}COLS.forEach(c=>loaded[c]=1);setSync();route()}
+let slow=null;
+async function boot(){
+  if(!window.claude||!window.claude.use){startLocal();return}
+  slow=setTimeout(()=>{if(mode==='wait')$('#view').innerHTML='<div class="loading">База пока не отвечает. Ждём подключения…</div>'},10000);
+  try{db=await window.claude.use('db')}catch(e){db=null}
+  if(!db){clearTimeout(slow);startLocal();return}
+  mode='db';setSync();
+  COLS.forEach(c=>db.collection(c).onSnapshot(s=>{const m={};s.docs.forEach(d=>{m[d.id]=d.data()});S[c]=m;if(!s.metadata.fromCache){loaded[c]=1;clearTimeout(slow)}render()},e=>{loaded[c]=1;fail(e);render()}));
+  db.doc('config/main').onSnapshot(s=>{if(s.exists)S.cfg={...clone(DEF),...s.data()};applyCfg();if(view==='schedule'||view==='setup')route();else render()},()=>{});
+  route();
+}
+const ready=()=>mode!=='wait'&&COLS.every(c=>loaded[c]);
+function applyCfg(){
+  $('#shopName').textContent=S.cfg.name||'Стоматология';
+  $('#priceList').innerHTML=list('prices').sort((a,b)=>String(a.n).localeCompare(b.n)).map(p=>`<option value="${esc(p.n)}">${esc(rub(p.price))}</option>`).join('');
+  $('#patList').innerHTML=list('patients').map(p=>`<option value="${esc(p.name)}">${esc(p.phone||'')}${p.birth?' · '+esc(fdd(p.birth)):''}</option>`).join('');
+}
+const list=c=>Object.entries(S[c]).map(([id,x])=>({...x,id}));
+const vtot=v=>{const s=(v.items||[]).reduce((a,x)=>a+num(x.q||1)*num(x.price),0);const d=Math.round(s*num(v.disc)/100);return{s,d,t:s-d}};
+const balance=pid=>list('visits').filter(v=>v.pid===pid).reduce((a,v)=>a+num(v.paid)-(v.status==='done'?vtot(v).t:0),0);
+const isDemo=()=>COLS.some(c=>Object.values(S[c]).some(x=>x.demo));
+const docName=i=>S.cfg.docs[i]?.n||'';
+
+let tt=null,undoFn=null;
+function toast(msg,undo){const t=$('#toast');t.querySelector('span').textContent=msg;undoFn=undo||null;t.querySelector('button').style.display=undo?'':'none';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),6000)}
+$('#toast button').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')};
+
+/* routing */
+const V={schedule:Sched,patients:Pats,prices:Prices,stock:Stock,reports:Reports,setup:Setup};
+function route(){const h=location.hash.slice(1);view=V[h]?h:'schedule';document.querySelectorAll('#nav a,#tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));$('#moreBtn').classList.toggle('on',['reports','setup'].includes(view));scrollTo({top:0});$('#top').innerHTML='';applyCfg();$('#bar').innerHTML=V[view].bar();V[view].bind?.();render()}
+addEventListener('hashchange',route);
+function render(){if(mode==='wait')return;if(!ready()){$('#view').innerHTML='<div class="loading">Загружаем данные клиники…</div>';return}$('#top').innerHTML=V[view].top?V[view].top():'';$('#view').innerHTML=V[view].body()}
+
+function emptyAll(){
+  return `<div class="empty">${TOOTH}
+  <h3>Клиника готова к первому пациенту</h3><p>Запишите пациента в расписание или заведите карту. Чтобы посмотреть, как всё работает, загрузите пример: пациенты с зубной формулой, приёмы на неделю, прайс и материалы. Его легко удалить потом.</p>
+  <div class="row" style="justify-content:center"><button class="btn pri" type="button" data-newv>+ Записать пациента</button><button class="btn" type="button" id="seed">Загрузить пример</button></div></div>`;
+}
+
+/* ---------- schedule ---------- */
+const TOOTH=`<svg viewBox="0 0 300 330" role="img" aria-label="Зуб"><defs><linearGradient id="en" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e3ebf7"/><stop offset="1" stop-color="#9fb4d6"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1b3a73" stop-opacity=".35"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#3d8bff" stop-opacity=".55"/><stop offset="1" stop-color="#3d8bff" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="150" fill="url(#gl)"/><ellipse cx="150" cy="318" rx="90" ry="8" fill="#000" opacity=".6"/><path d="M60 40C90 20 120 34 150 34s60-14 90 6c35 22 32 80 18 120-12 36-20 70-28 110-6 30-24 42-34 20-10-24-14-70-32-76-8-3-20-3-28 0-18 6-22 52-32 76-10 22-28 10-34-20-8-40-16-74-28-110-14-40-17-98 18-120z" fill="url(#en)"/><path d="M150 34c30 0 60-14 90 6 35 22 32 80 18 120-12 36-20 70-28 110-6 30-24 42-34 20-10-24-14-70-32-76z" fill="url(#sh)"/><path d="M78 62c14-10 32-10 46-4" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M70 92c-2 14 0 30 4 44" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round" fill="none"/><g fill="#fff"><path d="M250 40l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M40 190l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".8"/><path d="M262 210l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".6"/></g></svg>`;
+
+function Sched(){}
+Sched.bar=()=>`<div class="bar"><h2>Расписание</h2><button class="btn" type="button" id="dPrev" aria-label="Предыдущая неделя">←</button><input id="dPick" type="date" value="${esc(ui.day)}" aria-label="Дата" style="max-width:190px"><button class="btn" type="button" id="dNext" aria-label="Следующая неделя">→</button><button class="btn" type="button" id="dToday">Сегодня</button></div>`;
+Sched.bind=()=>{const sh=n=>{const d=pISO(ui.day);d.setDate(d.getDate()+n);ui.day=iso(d);$('#dPick').value=ui.day;render()};$('#dPrev').onclick=()=>sh(-7);$('#dNext').onclick=()=>sh(7);$('#dToday').onclick=()=>{ui.day=iso(new Date());$('#dPick').value=ui.day;render()};$('#dPick').onchange=e=>{if(e.target.value){ui.day=e.target.value;render()}}};
+Sched.top=()=>{
+  if(!ready()||(!list('patients').length&&!list('visits').length&&!list('prices').length))return '';
+  const dayV=list('visits').filter(v=>v.date===ui.day),act=dayV.filter(v=>v.status!=='cancel');
+  const came=dayV.filter(v=>v.status==='came').length,sum=dayV.filter(v=>v.status==='done').reduce((a,v)=>a+vtot(v).t,0),paid=dayV.reduce((a,v)=>a+num(v.paid),0),unc=act.filter(v=>v.status==='plan').length;
+  const td=ui.day===iso(new Date()),n=act.length,m=n%10,h=n%100,w=m===1&&h!==11?'приём':m>=2&&m<=4&&(h<12||h>14)?'приёма':'приёмов';
+  const dt=pISO(ui.day).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+  return `${isDemo()?'<div class="banner">Сейчас показан пример данных. Удалить его можно в разделе «Настройки».</div>':''}<section class="hero"><div><p class="eyebrow">${esc(dt)}</p><h2>${n} ${w}<em>${td?'сегодня':'в этот день'}</em></h2>
+  <p class="lead">${unc?`<b>${unc} не ${unc===1?'подтвердил':'подтвердили'} визит</b> · `:''}${came} в клинике сейчас</p>
+  <div class="row"><button class="btn pri" type="button" data-newv>Записать пациента →</button><a class="btn" href="#patients">Карты пациентов</a></div></div>
+  <div class="hero-art"><span class="outline" aria-hidden="true">${esc(S.cfg.name||'Улыбка')}</span>${TOOTH}</div>
+  <div class="kpis"><div><b>${rub(sum)}</b><span>Оказано услуг</span></div><div><b>${rub(paid)}</b><span>Принято оплат</span></div><div class="${unc?'hot':''}"><b>${unc}</b><span>Не подтвердили</span></div><div><b>${came}</b><span>Сейчас в клинике</span></div></div></section>`;
+};
+Sched.body=()=>{
+  if(!list('patients').length&&!list('visits').length&&!list('prices').length)return emptyAll();
+  const SL=num(S.cfg.slot)||30,H=30;
+  const d0=pISO(ui.day),mon=new Date(d0);mon.setDate(d0.getDate()-(d0.getDay()+6)%7);
+  const all=list('visits'),td=iso(new Date());
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=iso(d);const n=all.filter(v=>v.date===k&&v.status!=='cancel').length;return `<button type="button" data-day="${k}" class="${k===ui.day?'on':''}">${d.toLocaleDateString('ru-RU',{weekday:'short'})}${k===td?' •':''}<small>${d.getDate()} ${d.toLocaleDateString('ru-RU',{month:'short'})}${n?' · '+n:''}</small></button>`}).join('');
+  const dayV=all.filter(v=>v.date===ui.day);
+  const act=dayV.filter(v=>v.status!=='cancel');
+  const came=dayV.filter(v=>v.status==='came').length,done=dayV.filter(v=>v.status==='done');
+  const sum=done.reduce((a,v)=>a+vtot(v).t,0),paid=dayV.reduce((a,v)=>a+num(v.paid),0);
+  const unc=act.filter(v=>v.status==='plan').length;
+  const op=num(S.cfg.open)*60,cl=num(S.cfg.close)*60,rows=Math.max(1,(cl-op)/SL);
+  const docs=S.cfg.docs.length?S.cfg.docs:[{n:'Врач',spec:''}];
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  const nl=ui.day===td&&nm>=op&&nm<=cl?`<div class="nowline" style="top:${(nm-op)/SL*H}px"></div>`:'';
+  const times=[...Array(rows)].map((_,i)=>(op+i*SL)%60===0?`<div class="tm" style="top:${i*H-8}px">${hm(op+i*SL)}</div>`:'').join('');
+  const cols=docs.map((d,di)=>{const vs=dayV.filter(v=>v.doc===d.n||(di===0&&!docs.some(x=>x.n===v.doc)));
+    return `<div class="pcol${d.n===ui.doc?' act':''}" data-doc="${esc(d.n)}" style="--s:${H}px;height:${rows*H}px">${nl}${vs.map(v=>{const p=S.patients[v.pid];const s=toMin(v.start),h=num(v.dur)||30;return `<button type="button" class="ap v-${esc(v.status)}" data-v="${esc(v.id)}" style="top:${(s-op)/SL*H+1}px;height:${Math.max(H-2,h/SL*H-2)}px"><b>${esc(v.start)} ${esc(p?.name||v.pname||'Пациент')}</b>${esc((v.items||[]).map(i=>i.n+(i.tooth?' ('+i.tooth+')':'')).join(', ')||v.reason||'')}<br>${esc(VN[v.status])}${v.chair?' · '+esc(v.chair):''}</button>`}).join('')}</div>`}).join('');
+  if(!docs.some(d=>d.n===ui.doc))ui.doc=docs[0].n;
+  return `<div class="days">${days}</div>
+  <div class="dchips">${docs.map(d=>`<button type="button" data-dpick="${esc(d.n)}" class="${d.n===ui.doc?'on':''}">${esc(d.n)}<i>${dayV.filter(v=>v.doc===d.n&&v.status!=='cancel').length}</i></button>`).join('')}</div>
+  <div class="scroll"><div class="sched" style="grid-template-columns:52px repeat(${docs.length},minmax(160px,1fr))"><div class="hd" style="border-left:0"></div>${docs.map(d=>`<div class="hd${d.n===ui.doc?' act':''}"><b>${esc(d.n)}</b><span>${esc(d.spec)}</span></div>`).join('')}<div class="tcol" style="height:${rows*H}px">${times}</div>${cols}</div></div>
+  <p class="note">Нажмите на свободное время в колонке врача, чтобы записать пациента.</p>`;
+};
+
+/* ---------- visit dialog ---------- */
+const vd=$('#vd');let vdraft=null;
+function openVisit(v){
+  vdraft={id:uid('v'),date:ui.day,start:hm(num(S.cfg.open)*60),dur:30,doc:S.cfg.docs[0]?.n||'',chair:S.cfg.chairs[0]||'',pid:'',pname:'',phone:'',status:'plan',reason:'',items:[],diag:'',note:'',disc:0,paid:0,...clone(v)};
+  const isNew=!S.visits[vdraft.id];const p=S.patients[vdraft.pid];
+  if(p){vdraft.pname=p.name;vdraft.phone=p.phone||''}
+  const SL=num(S.cfg.slot)||30,op=num(S.cfg.open)*60,cl=num(S.cfg.close)*60;
+  const slots=[];for(let m=op;m<cl;m+=SL)slots.push(hm(m));if(!slots.includes(vdraft.start))slots.push(vdraft.start);
+  const durs=[15,30,45,60,90,120,180];if(!durs.includes(num(vdraft.dur)))durs.push(num(vdraft.dur));
+  const docs=[...new Set([...S.cfg.docs.map(d=>d.n),vdraft.doc].filter(Boolean))],chairs=[...new Set([...S.cfg.chairs,vdraft.chair].filter(Boolean))];
+  vd.innerHTML=`<form id="vf"><div class="dh"><h2>${isNew?'Запись на приём':'Приём'}</h2><select id="v_status" name="status" style="width:auto">${VS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</select><button class="btn ghost" type="button" data-close aria-label="Закрыть">✕</button></div>
+  <div class="db">
+   <fieldset><legend>Пациент</legend><div class="grid"><label>ФИО<input id="v_pname" name="pname" list="patList" autocomplete="off" required></label><label>Телефон<input id="v_phone" name="phone" type="tel"></label><label>Повод обращения<input id="v_reason" name="reason" placeholder="Болит зуб слева внизу"></label></div>${p&&p.allergy?`<div class="allergy">Аллергия: ${esc(p.allergy)}</div>`:''}</fieldset>
+   <div class="grid"><label>Дата<input id="v_date" name="date" type="date" required></label><label>Время<select id="v_start" name="start">${slots.sort().map(s=>`<option>${s}</option>`).join('')}</select></label><label>Длительность<select id="v_dur" name="dur">${durs.sort((a,b)=>a-b).map(d=>`<option value="${d}">${d} мин</option>`).join('')}</select></label><label>Врач<select id="v_doc" name="doc">${docs.map(d=>`<option>${esc(d)}</option>`).join('')}</select></label><label>Кабинет<select id="v_chair" name="chair">${chairs.map(d=>`<option>${esc(d)}</option>`).join('')}</select></label></div>
+   <fieldset><legend>Услуги</legend><div class="scroll"><table class="lines"><thead><tr><th>Услуга</th><th style="width:80px">Зуб</th><th style="width:70px">Кол.</th><th style="width:110px">Цена</th><th class="r" style="width:110px">Сумма</th><th style="width:44px"></th></tr></thead><tbody id="vrows"></tbody></table></div>
+   <div class="add"><input id="addS" list="priceList" placeholder="Добавить услугу из прайса" aria-label="Добавить услугу"><input id="addT" placeholder="Зуб" inputmode="numeric" style="flex:0 0 90px" aria-label="Номер зуба"><button class="btn" type="button" id="addSb">Добавить</button></div></fieldset>
+   <div class="grid" style="align-items:start"><label>Диагноз<input id="v_diag" name="diag" placeholder="К02.1 Кариес дентина, 36"></label><label>Скидка, %<input id="v_disc" name="disc" inputmode="decimal"></label><label>Оплачено, ₽<input id="v_paid" name="paid" inputmode="decimal"></label></div>
+   <label>Запись врача<textarea id="v_note" name="note" placeholder="Жалобы, анамнез, объективно, лечение, рекомендации"></textarea></label>
+   <div class="tot" id="vtot"></div>
+  </div>
+  <div class="df">${isNew?'':'<button class="btn danger" type="button" id="vDel">Удалить</button>'}<button class="btn" type="button" id="vCard">Карта пациента</button><span class="sp"></span><button class="btn" type="button" data-close>Отмена</button><button class="btn" type="button" id="vPay">Оплачено полностью</button><button class="btn pri" type="submit">Сохранить</button></div></form>`;
+  const f=vd.querySelector('form');
+  for(const k of ['status','pname','phone','reason','date','start','doc','chair','diag','note','disc','paid'])f.elements[k].value=vdraft[k]??'';
+  f.elements.dur.value=String(num(vdraft.dur));
+  drawV();vd.showModal();f.elements[isNew&&!p?'pname':'status'].focus();
+}
+function drawV(){
+  vd.querySelector('#vrows').innerHTML=vdraft.items.map((x,i)=>`<tr><td><input data-i="${i}.n" value="${esc(x.n)}" aria-label="Услуга"></td><td><input data-i="${i}.tooth" value="${esc(x.tooth||'')}" inputmode="numeric" aria-label="Зуб"></td><td><input data-i="${i}.q" value="${esc(x.q??1)}" inputmode="decimal" aria-label="Количество"></td><td><input data-i="${i}.price" value="${esc(x.price)}" inputmode="decimal" aria-label="Цена"></td><td class="r" data-is="${i}">${rub(num(x.q??1)*num(x.price))}</td><td class="x"><button type="button" data-ix="${i}" aria-label="Убрать">×</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">Услуги не выбраны</td></tr>';
+  drawVT();
+}
+function drawVT(){const f=vd.querySelector('form');const t=vtot({...vdraft,disc:f.elements.disc.value});const pd=num(f.elements.paid.value);vd.querySelector('#vtot').innerHTML=`${t.d?`<div><span>Скидка</span><b>−${rub(t.d)}</b></div>`:''}<div class="big">${rub(t.t)}</div><div><span>Оплачено</span><b>${rub(pd)}</b></div>${t.t-pd>0?`<div class="low"><span>К оплате</span><b>${rub(t.t-pd)}</b></div>`:''}`}
+vd.addEventListener('input',e=>{const el=e.target;if(el.dataset.i){const[i,k]=el.dataset.i.split('.');vdraft.items[i][k]=el.value;const c=vd.querySelector(`[data-is="${i}"]`);if(c)c.textContent=rub(num(vdraft.items[i].q??1)*num(vdraft.items[i].price))}if(el.name==='pname'){const p=list('patients').find(p=>p.name===el.value);if(p){const ph=vd.querySelector('#v_phone');if(!ph.value)ph.value=p.phone||''}}drawVT()});
+function addSvc(){const a=vd.querySelector('#addS'),t=vd.querySelector('#addT'),v=a.value.trim();if(!v)return;const p=list('prices').find(p=>p.n===v);vdraft.items.push({n:v,tooth:t.value.trim(),q:1,price:p?num(p.price):0,code:p?.code||''});a.value='';t.value='';drawV();a.focus()}
+vd.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='addS'||e.target.id==='addT')){e.preventDefault();addSvc()}});
+function readV(){const f=vd.querySelector('form');for(const k of ['status','pname','phone','reason','date','start','doc','chair','diag','note'])vdraft[k]=f.elements[k].value.trim();vdraft.dur=num(f.elements.dur.value);vdraft.disc=num(f.elements.disc.value);vdraft.paid=num(f.elements.paid.value);vdraft.items=vdraft.items.filter(x=>String(x.n).trim()).map(x=>({...x,q:num(x.q??1)||1,price:num(x.price)}))}
+function ensurePatient(){
+  let p=vdraft.pid&&S.patients[vdraft.pid];
+  if(p&&p.name===vdraft.pname)return vdraft.pid;
+  const ph=digits(vdraft.phone).slice(-10);
+  const ex=list('patients').find(x=>x.name===vdraft.pname&&(!ph||digits(x.phone).slice(-10)===ph));
+  if(ex){if(!ex.phone&&vdraft.phone){const {id,...d}=ex;put('patients',id,{...d,phone:vdraft.phone})}return ex.id}
+  const id=uid('p');put('patients',id,{name:vdraft.pname,phone:vdraft.phone,birth:'',allergy:'',notes:'',teeth:{},plan:[],created:Date.now()});return id;
+}
+vd.addEventListener('submit',e=>{e.preventDefault();readV();if(!vdraft.pname){toast('Укажите пациента');return}
+  vdraft.pid=ensurePatient();
+  const clash=list('visits').find(x=>x.id!==vdraft.id&&x.status!=='cancel'&&x.date===vdraft.date&&x.doc===vdraft.doc&&toMin(x.start)<toMin(vdraft.start)+vdraft.dur&&toMin(vdraft.start)<toMin(x.start)+num(x.dur));
+  const isNew=!S.visits[vdraft.id];const {id,...d}=vdraft;
+  if(d.status==='done')markPlan(d);
+  put('visits',id,d);vd.close();
+  toast(clash?`Сохранено, но у врача уже есть приём в ${clash.start}`:isNew?'Пациент записан':'Сохранено');
+});
+function markPlan(v){const p=S.patients[v.pid];if(!p||!p.plan?.length)return;let ch=false;const plan=p.plan.map(x=>{if(!x.done&&(v.items||[]).some(i=>i.n===x.n&&String(i.tooth||'')===String(x.tooth||''))){ch=true;return{...x,done:true}}return x});if(ch)put('patients',v.pid,{...p,plan})}
+vd.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.close!==undefined)vd.close();
+  else if(t.id==='addSb')addSvc();
+  else if(t.dataset.ix){vdraft.items.splice(+t.dataset.ix,1);drawV()}
+  else if(t.id==='vPay'){readV();vd.querySelector('#v_paid').value=vtot(vdraft).t;drawVT()}
+  else if(t.id==='vDel'){const id=vdraft.id,old=S.visits[id];del('visits',id);vd.close();toast('Запись удалена',()=>put('visits',id,old))}
+  else if(t.id==='vCard'){readV();if(!vdraft.pname){toast('Укажите пациента');return}const pid=ensurePatient();vd.close();ui.pid=pid;location.hash='patients';route()}
+});
+
+/* ---------- patients ---------- */
+function Pats(){}
+Pats.bar=()=>`<div class="bar"><h2>Пациенты</h2><input id="pq" type="search" placeholder="ФИО или телефон" value="${esc(ui.pq)}" aria-label="Поиск пациента"><button class="btn pri" type="button" id="pNew">+ Новый пациент</button></div>`;
+Pats.bind=()=>{$('#pq').oninput=e=>{ui.pq=e.target.value;render()};$('#pNew').onclick=()=>openPat({})};
+Pats.body=()=>{
+  const all=list('patients');
+  if(!all.length)return emptyAll();
+  const q=ui.pq.trim().toLowerCase(),qd=digits(q);
+  const l=all.filter(p=>!q||String(p.name).toLowerCase().includes(q)||(qd.length>=3&&digits(p.phone).includes(qd))).sort((a,b)=>String(a.name).localeCompare(b.name));
+  if(!S.patients[ui.pid]&&innerWidth>860)ui.pid=l[0]?.id||null;
+  const p=ui.pid&&S.patients[ui.pid]?{...S.patients[ui.pid],id:ui.pid}:null;
+  return `<div class="pl${p?' sel':''}"><div class="plist">${l.map(x=>`<button type="button" data-pid="${esc(x.id)}" class="${x.id===ui.pid?'on':''}"><b>${esc(x.name)}</b><small>${esc(x.phone||'')}${x.birth?' · '+yrs(age(x.birth)):''}</small></button>`).join('')||'<p class="muted" style="padding:8px">Никого не нашли</p>'}</div>
+  <div>${p?card(p):'<p class="muted">Выберите пациента</p>'}</div></div>`;
+};
+function card(p){
+  const vs=list('visits').filter(v=>v.pid===p.id).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+  const bal=balance(p.id),td=iso(new Date());
+  const next=vs.filter(v=>v.date>=td&&!['cancel','noshow','done'].includes(v.status)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))[0];
+  const plan=p.plan||[];const pt=plan.filter(x=>!x.done).reduce((a,x)=>a+num(x.price),0);
+  const stages=[...new Set(plan.map(x=>num(x.stage)||1))].sort();
+  return `<div class="pc">
+   <div class="phead"><div style="flex:1 1 300px"><button type="button" class="btn sm ghost" data-back style="margin-bottom:6px">← Все пациенты</button><h2>${esc(p.name)}</h2><div class="muted" style="font-size:16px">${esc(p.phone||'Телефон не указан')}${p.birth?' · '+esc(fdd(p.birth))+', '+yrs(age(p.birth)):''}</div>${p.allergy?`<div class="allergy" style="margin-top:8px">Аллергия: ${esc(p.allergy)}</div>`:''}${p.notes?`<p style="margin:8px 0 0">${esc(p.notes)}</p>`:''}</div>
+   <div class="row"><button class="btn" type="button" data-editp="${esc(p.id)}">Изменить</button><button class="btn pri" type="button" data-bookp="${esc(p.id)}">Записать на приём</button></div></div>
+   <div class="stats"><div class="${bal<0?'hot':''}"><b>${rub(Math.abs(bal))}</b><span>${bal<0?'Долг пациента':bal>0?'Аванс на счёте':'Баланс'}</span></div><div><b>${next?esc(fdd(next.date).replace(/ \d{4}.*/,''))+' '+esc(next.start):'—'}</b><span>Следующий визит${next?' · '+esc(next.doc):''}</span></div><div><b>${vs.filter(v=>v.status==='done').length}</b><span>Приёмов проведено</span></div><div><b>${rub(pt)}</b><span>Осталось по плану лечения</span></div></div>
+   <div class="panel"><h3>Зубная формула<span class="muted" style="font-weight:500">Выберите отметку и нажмите на зуб</span></h3>
+    <div class="scroll"><div class="odo">${jaw(UP,p,true)}${jaw(LO,p,false)}</div></div>
+    <div class="tools">${TS.map(t=>`<button type="button" class="t-${t[0]}${ui.tool===t[0]?' on':''}" data-tool="${t[0]}"><i></i>${t[2]?'<b>'+t[2]+'</b> ':''}${t[1]}</button>`).join('')}</div>
+    ${ui.tooth&&p.teeth?.[ui.tooth]?.note!==undefined?'':''}
+   </div>
+   <div class="panel"><h3>План лечения ${plan.length?`<span class="row"><button class="btn sm" type="button" data-planbook="${esc(p.id)}">Записать на невыполненное</button></span>`:''}</h3>
+    ${plan.length?`<div class="scroll"><table class="stack"><thead><tr><th>Этап</th><th>Зуб</th><th>Услуга</th><th class="r">Стоимость</th><th>Выполнено</th><th></th></tr></thead><tbody>${stages.map(st=>plan.map((x,i)=>[x,i]).filter(([x])=>(num(x.stage)||1)===st).map(([x,i])=>`<tr><td>${st}</td><td>${esc(x.tooth||'—')}</td><td>${esc(x.n)}</td><td class="r">${rub(x.price)}</td><td><label class="chk"><input type="checkbox" data-pdone="${i}"${x.done?' checked':''} aria-label="Выполнено"> ${x.done?'да':'нет'}</label></td><td class="x"><button type="button" data-pdel="${i}" aria-label="Убрать из плана">×</button></td></tr>`).join('')).join('')}</tbody></table></div><p class="note">Всего по плану ${rub(plan.reduce((a,x)=>a+num(x.price),0))}, выполнено ${rub(plan.filter(x=>x.done).reduce((a,x)=>a+num(x.price),0))}.</p>`:'<p class="muted" style="margin:0 0 8px">Плана пока нет. Добавьте услуги по зубам: этапы помогают показать пациенту смету по шагам.</p>'}
+    <div class="add"><input id="plS" list="priceList" placeholder="Услуга из прайса" aria-label="Услуга для плана"><input id="plT" placeholder="Зуб" value="${esc(ui.tooth||'')}" inputmode="numeric" style="flex:0 0 90px" aria-label="Зуб"><select id="plE" style="flex:0 0 120px;width:auto" aria-label="Этап"><option value="1">Этап 1</option><option value="2">Этап 2</option><option value="3">Этап 3</option></select><button class="btn" type="button" data-pladd="${esc(p.id)}">В план</button></div>
+   </div>
+   <div class="panel"><h3>История приёмов</h3>${vs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Дата</th><th>Врач</th><th>Услуги</th><th>Статус</th><th class="r">Сумма</th><th class="r">Оплачено</th></tr></thead><tbody>${vs.map(v=>`<tr class="ln" data-v="${esc(v.id)}"><td>${esc(fdd(v.date))} ${esc(v.start)}</td><td>${esc(v.doc)}</td><td>${esc((v.items||[]).map(i=>i.n+(i.tooth?' ('+i.tooth+')':'')).join(', ')||v.reason||'')}${v.diag?`<div class="muted">${esc(v.diag)}</div>`:''}</td><td><span class="chip v-${esc(v.status)}">${esc(VN[v.status])}</span></td><td class="r">${rub(vtot(v).t)}</td><td class="r">${rub(v.paid)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted" style="margin:0">Приёмов пока не было</p>'}</div>
+  </div>`;
+}
+function toothSVG(n,st,up){
+  const molar=n%10>=6,pre=n%10>=4&&n%10<=5,w=molar?30:pre?26:22;
+  const c=TN[st]?`var(--c)`:'';
+  const crown=molar?'M3 12 Q3 3 9 4 Q15 1 21 4 Q27 3 27 12 Q27 20 15 20 Q3 20 3 12Z':pre?'M4 12 Q4 3 13 3 Q22 3 22 12 Q22 20 13 20 Q4 20 4 12Z':'M4 13 Q4 3 11 3 Q18 3 18 13 Q18 20 11 20 Q4 20 4 13Z';
+  const roots=molar?'M7 19 L8 34 M15 20 L15 36 M23 19 L22 34':'M'+(w/2)+' 20 L'+(w/2)+' 36';
+  const fill=st==='o'?'none':st==='k'?'color-mix(in srgb,var(--c) 45%,var(--card))':st==='f'?'color-mix(in srgb,var(--c) 30%,var(--card))':st==='i'?'var(--card)':'var(--card)';
+  const sw=st&&st!=='ok'?2.4:1.6;
+  const stroke=st&&st!=='ok'?'var(--c)':'var(--mut)';
+  const dot=(st==='c'||st==='p'||st==='pt')?`<circle cx="${w/2}" cy="12" r="${st==='c'?3.5:5}" fill="var(--c)"/>`:'';
+  const imp=st==='i'?`<path d="M${w/2-4} 22h8M${w/2-3} 26h6M${w/2-4} 30h8M${w/2} 21v15" stroke="var(--c)" stroke-width="2"/>`:'';
+  const g=`<g ${up?`transform="translate(0 40) scale(1 -1)"`:''}>${st==='i'?'':`<path d="${roots}" stroke="${st==='r'?'var(--c)':stroke}" stroke-width="${st==='r'?3:1.6}" stroke-linecap="round" fill="none" ${st==='o'?'stroke-dasharray="2 3"':''}/>`}${imp}${st==='r'?'':`<path d="${crown}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${st==='o'?'stroke-dasharray="2 3"':''}/>`}${dot}</g>`;
+  return `<svg width="${w}" height="40" viewBox="0 0 ${w} 40" aria-hidden="true">${g}</svg>`;
+}
+function jaw(arr,p,up){
+  const t=n=>{const s=p.teeth?.[n]?.st||'';const tn=TN[s];return `<button type="button" class="tooth t-${s||'ok'}${String(ui.tooth)===String(n)?' on':''}" data-tooth="${n}" aria-label="Зуб ${n}: ${tn?tn[1]:'здоров'}">${up?`<span class="m">${tn?.[2]||''}</span>`:`<span class="n">${n}</span>`}${toothSVG(n,s,up)}${up?`<span class="n">${n}</span>`:`<span class="m">${tn?.[2]||''}</span>`}</button>`};
+  return `<div class="jaw">${arr.slice(0,8).map(t).join('')}<span class="mid"></span>${arr.slice(8).map(t).join('')}</div>`;
+}
+function setTooth(n){
+  const p=S.patients[ui.pid];if(!p)return;const teeth={...(p.teeth||{})};
+  const prev=teeth[n];
+  if(ui.tool==='ok')delete teeth[n];else teeth[n]={st:ui.tool,at:iso(new Date())};
+  ui.tooth=n;put('patients',ui.pid,{...p,teeth});
+  const pid=ui.pid;toast(`Зуб ${n}: ${TN[ui.tool][1].toLowerCase()}`,()=>{const q=S.patients[pid];const t2={...(q.teeth||{})};if(prev)t2[n]=prev;else delete t2[n];put('patients',pid,{...q,teeth:t2})});
+}
+const pd=$('#pd');
+function openPat(p){
+  const d={id:p.id||uid('p'),name:'',phone:'',birth:'',allergy:'',notes:'',teeth:{},plan:[],created:Date.now(),...clone(p)};const isNew=!S.patients[d.id];
+  pd.innerHTML=`<form><div class="dh"><h2>${isNew?'Новый пациент':'Данные пациента'}</h2><button class="btn ghost" type="button" data-close aria-label="Закрыть">✕</button></div><div class="db"><div class="grid">
+  <label style="grid-column:1/-1">ФИО<input id="p_name" name="name" required></label><label>Телефон<input id="p_phone" name="phone" type="tel"></label><label>Дата рождения<input id="p_birth" name="birth" type="date"></label></div>
+  <label>Аллергии и противопоказания<input id="p_allergy" name="allergy" placeholder="Лидокаин, пенициллин"></label><label>Заметки<textarea id="p_notes" name="notes" placeholder="Хронические заболевания, принимаемые препараты, пожелания"></textarea></label></div>
+  <div class="df">${isNew?'':'<button class="btn danger" type="button" id="pDel">Удалить карту</button>'}<span class="sp"></span><button class="btn" type="button" data-close>Отмена</button><button class="btn pri" type="submit">Сохранить</button></div></form>`;
+  const f=pd.querySelector('form');for(const k of ['name','phone','birth','allergy','notes'])f.elements[k].value=d[k]||'';
+  f.onsubmit=e=>{e.preventDefault();const r={...d};for(const k of ['name','phone','birth','allergy','notes'])r[k]=f.elements[k].value.trim();const {id,...rest}=r;put('patients',id,{...(S.patients[id]||{}),...rest});ui.pid=id;pd.close();if(view!=='patients')location.hash='patients';toast(isNew?'Карта пациента создана':'Сохранено')};
+  pd.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.close!==undefined)pd.close();else if(t.id==='pDel'){const old=S.patients[d.id];const n=list('visits').filter(v=>v.pid===d.id).length;del('patients',d.id);ui.pid=null;pd.close();toast(n?`Карта удалена (приёмов в истории: ${n})`:'Карта удалена',()=>{put('patients',d.id,old);ui.pid=d.id})}};
+  pd.showModal();f.elements.name.focus();
+}
+
+/* ---------- prices ---------- */
+function Prices(){}
+Prices.bar=()=>`<div class="bar"><h2>Прайс-лист</h2><input id="prq" type="search" placeholder="Название или код" value="${esc(ui.prq)}" aria-label="Поиск по прайсу"><button class="btn pri" type="button" data-prnew>+ Услуга</button></div>`;
+Prices.bind=()=>{$('#prq').oninput=e=>{ui.prq=e.target.value;render()}};
+Prices.body=()=>{
+  const all=list('prices');if(!all.length)return `<div class="empty"><h3>Прайс пуст</h3><p>Добавьте услуги клиники с ценами: они подставляются в приёмы и план лечения.</p><div class="row" style="justify-content:center"><button class="btn pri" type="button" data-prnew>+ Первая услуга</button><button class="btn" type="button" id="seed">Загрузить пример</button></div></div>`;
+  const q=ui.prq.trim().toLowerCase();
+  const cats=[...new Set(all.map(p=>p.cat||'Прочее'))].sort();
+  return cats.map(c=>{const l=all.filter(p=>(p.cat||'Прочее')===c&&(!q||[p.n,p.code].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(a.code).localeCompare(b.code,undefined,{numeric:true}));if(!l.length)return '';
+   return `<h3 style="font-size:22px;margin:18px 0 8px">${esc(c)}</h3><table class="stack"><thead><tr><th>Код</th><th>Услуга</th><th class="r">Длительность</th><th class="r">Цена</th></tr></thead><tbody>${l.map(p=>`<tr class="ln" data-pr="${esc(p.id)}"><td>${esc(p.code)}</td><td><b>${esc(p.n)}</b></td><td class="r">${p.dur?esc(p.dur)+' мин':''}</td><td class="r"><b>${rub(p.price)}</b></td></tr>`).join('')}</tbody></table>`}).join('')||'<p class="muted">Ничего не найдено</p>';
+};
+const sd=$('#sd');
+function openSimple(col,x){
+  const isP=col==='prices';
+  const F=isP?[['code','Код'],['n','Название',1],['cat','Раздел'],['dur','Длительность, мин','n'],['price','Цена, ₽','n']]:[['art','Артикул'],['n','Наименование',1],['unit','Ед. изм.'],['q','Остаток','n'],['min','Неснижаемый остаток','n'],['buy','Цена закупки, ₽','n']];
+  const d={id:x.id||uid(isP?'s':'m'),...clone(x)};const isNew=!S[col][d.id];
+  sd.innerHTML=`<form><div class="dh"><h2>${isNew?(isP?'Новая услуга':'Новый материал'):esc(d.n)}</h2><button class="btn ghost" type="button" data-close aria-label="Закрыть">✕</button></div><div class="db"><div class="grid">${F.map(f=>`<label${f[2]===1?' style="grid-column:1/-1"':''}>${f[1]}<input id="s_${f[0]}" name="${f[0]}"${f[2]==='n'?' inputmode="decimal"':''}${f[2]===1?' required':''}${f[0]==='cat'?' list="catList"':''}></label>`).join('')}${isP?'':'<label>Приход, добавить к остатку<input id="s_inc" name="inc" inputmode="decimal" placeholder="0"></label>'}</div>
+  <datalist id="catList">${[...new Set(list('prices').map(p=>p.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+  <div class="df">${isNew?'':'<button class="btn danger" type="button" id="sDel">Удалить</button>'}<span class="sp"></span><button class="btn" type="button" data-close>Отмена</button><button class="btn pri" type="submit">Сохранить</button></div></form>`;
+  const f=sd.querySelector('form');F.forEach(x=>f.elements[x[0]].value=d[x[0]]??'');
+  f.onsubmit=e=>{e.preventDefault();const r={...(S[col][d.id]||{})};F.forEach(x=>r[x[0]]=x[2]==='n'?num(f.elements[x[0]].value):f.elements[x[0]].value.trim());if(f.elements.inc)r.q=Math.round((r.q+num(f.elements.inc.value))*100)/100;put(col,d.id,r);sd.close();applyCfg();toast('Сохранено')};
+  sd.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.close!==undefined)sd.close();else if(t.id==='sDel'){const old=S[col][d.id];del(col,d.id);sd.close();toast('Удалено',()=>put(col,d.id,old))}};
+  sd.showModal();(f.elements.inc||f.elements.n).focus();
+}
+
+/* ---------- stock ---------- */
+function Stock(){}
+Stock.bar=()=>`<div class="bar"><h2>Материалы</h2><input id="sq" type="search" placeholder="Название или артикул" value="${esc(ui.sq)}" aria-label="Поиск материалов"><button class="btn" type="button" id="supplier">Заявка поставщику</button><button class="btn pri" type="button" data-stnew>+ Материал</button></div>`;
+Stock.bind=()=>{$('#sq').oninput=e=>{ui.sq=e.target.value;render()};$('#supplier').onclick=async()=>{const l=list('stock').filter(m=>num(m.q)<=num(m.min));if(!l.length){toast('Всех материалов достаточно');return}const txt='Заявка на материалы:\n'+l.map(m=>`${m.art||'—'}  ${m.n} — ${Math.max(1,num(m.min)*2-num(m.q))} ${m.unit||'шт'}`).join('\n');try{await navigator.clipboard.writeText(txt);toast('Заявка на '+l.length+' поз. скопирована')}catch(e){toast('Не удалось скопировать')}}};
+Stock.body=()=>{
+  const all=list('stock');if(!all.length)return `<div class="empty"><h3>Материалов пока нет</h3><p>Ведите остатки композитов, анестетиков и расходников, чтобы вовремя заказывать.</p><button class="btn pri" type="button" data-stnew>+ Первый материал</button></div>`;
+  const q=ui.sq.trim().toLowerCase();const low=all.filter(m=>num(m.q)<=num(m.min));
+  const l=all.filter(m=>!q||[m.n,m.art].join(' ').toLowerCase().includes(q)).sort((a,b)=>(num(a.q)<=num(a.min)?0:1)-(num(b.q)<=num(b.min)?0:1)||String(a.n).localeCompare(b.n));
+  return `<div class="stats"><div><b>${all.length}</b><span>Позиций</span></div><div class="${low.length?'hot':''}"><b>${low.length}</b><span>Пора заказать</span></div><div><b>${rub(all.reduce((a,m)=>a+num(m.q)*num(m.buy),0))}</b><span>Стоимость остатков</span></div></div>
+  <table class="stack"><thead><tr><th>Артикул</th><th>Наименование</th><th class="r">Остаток</th><th class="r">Мин.</th><th class="r">Закуп</th><th></th></tr></thead><tbody>${l.map(m=>{const lo=num(m.q)<=num(m.min);return `<tr class="ln" data-st="${esc(m.id)}"><td>${esc(m.art)}</td><td><b>${esc(m.n)}</b></td><td class="r ${lo?'low':''}">${esc(m.q)} ${esc(m.unit||'шт')}</td><td class="r">${esc(m.min)}</td><td class="r">${rub(m.buy)}</td><td><button type="button" class="btn sm" data-st="${esc(m.id)}">Приход / списание</button></td></tr>`}).join('')}</tbody></table>
+  <p class="note">Чтобы списать, введите в поле «Приход» отрицательное число.</p>`;
+};
+
+/* ---------- reports ---------- */
+function Reports(){}
+Reports.bar=()=>`<div class="bar"><h2>Отчёты</h2><select id="per" aria-label="Период"><option value="m">Текущий месяц</option><option value="pm">Прошлый месяц</option><option value="y">С начала года</option><option value="all">Всё время</option></select></div>`;
+Reports.bind=()=>{$('#per').value=ui.per;$('#per').onchange=e=>{ui.per=e.target.value;render()}};
+Reports.body=()=>{
+  const n=new Date();let a,b='9999';
+  if(ui.per==='m')a=iso(new Date(n.getFullYear(),n.getMonth(),1));else if(ui.per==='pm'){a=iso(new Date(n.getFullYear(),n.getMonth()-1,1));b=iso(new Date(n.getFullYear(),n.getMonth(),1))}else if(ui.per==='y')a=iso(new Date(n.getFullYear(),0,1));else a='0000';
+  const all=list('visits').filter(v=>v.date>=a&&v.date<b&&v.date<=iso(n));
+  const done=all.filter(v=>v.status==='done'),ns=all.filter(v=>v.status==='noshow').length;
+  const sum=done.reduce((s,v)=>s+vtot(v).t,0),paid=all.reduce((s,v)=>s+num(v.paid),0);
+  const debtors=list('patients').map(p=>({...p,b:balance(p.id)})).filter(p=>p.b<0).sort((x,y)=>x.b-y.b);
+  const newP=list('patients').filter(p=>p.created&&iso(new Date(p.created))>=a&&iso(new Date(p.created))<b).length;
+  const byDoc={},bySvc={};done.forEach(v=>{const t=vtot(v).t;byDoc[v.doc||'—']=(byDoc[v.doc||'—']||0)+t;(v.items||[]).forEach(i=>{bySvc[i.n]=bySvc[i.n]||{c:0,s:0};bySvc[i.n].c+=num(i.q||1);bySvc[i.n].s+=num(i.q||1)*num(i.price)})});
+  const hb=(rows,f,lab)=>{const mx=Math.max(1,...rows.map(f));return rows.map(r=>`<div class="hb"><span>${esc(r[0])}</span><div class="t"><i style="width:${f(r)/mx*100}%"></i></div><b>${lab(r)}</b></div>`).join('')||'<p class="muted">Нет завершённых приёмов за период</p>'};
+  let bars='',lbl='';
+  if(ui.per==='m'||ui.per==='pm'){const d0=pISO(a),dim=new Date(d0.getFullYear(),d0.getMonth()+1,0).getDate();const v=[...Array(dim)].map((_,i)=>done.filter(x=>pISO(x.date).getDate()===i+1).reduce((s,x)=>s+vtot(x).t,0));const mx=Math.max(1,...v);bars=v.map((x,i)=>`<div class="${x?'':'z'}" style="height:${x/mx*100}%" title="${i+1}: ${rub(x)}"></div>`).join('');lbl=v.map((_,i)=>`<span>${(i+1)%5===0||i===0?i+1:''}</span>`).join('')}
+  else{const ms={};done.forEach(x=>{const k=x.date.slice(0,7);ms[k]=(ms[k]||0)+vtot(x).t});const ks=Object.keys(ms).sort().slice(-12);const mx=Math.max(1,...Object.values(ms));bars=ks.map(k=>`<div style="height:${ms[k]/mx*100}%" title="${k}: ${rub(ms[k])}"></div>`).join('');lbl=ks.map(k=>`<span>${pISO(k+'-01').toLocaleDateString('ru-RU',{month:'short'})}</span>`).join('')}
+  return `<div class="stats"><div><b>${rub(sum)}</b><span>Оказано услуг</span></div><div><b>${rub(paid)}</b><span>Поступило оплат</span></div><div><b>${done.length}</b><span>Приёмов</span></div><div><b>${rub(done.length?sum/done.length:0)}</b><span>Средний чек</span></div><div><b>${newP}</b><span>Новых пациентов</span></div><div class="${ns?'hot':''}"><b>${all.length?Math.round(ns/all.length*100):0}%</b><span>Не пришли на приём</span></div></div>
+  <div class="two">
+   <div class="panel"><h3>Выручка ${ui.per==='m'||ui.per==='pm'?'по дням':'по месяцам'}</h3><div class="vb">${bars}</div><div class="vbx">${lbl}</div></div>
+   <div class="panel"><h3>По врачам</h3>${hb(Object.entries(byDoc).sort((x,y)=>y[1]-x[1]),r=>r[1],r=>rub(r[1]))}</div>
+   <div class="panel"><h3>Популярные услуги</h3>${hb(Object.entries(bySvc).sort((x,y)=>y[1].s-x[1].s).slice(0,8),r=>r[1].s,r=>r[1].c+' × · '+rub(r[1].s))}</div>
+   <div class="panel"><h3>Должники</h3>${debtors.length?debtors.slice(0,10).map(p=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><button type="button" class="btn sm ghost" data-pid="${esc(p.id)}">${esc(p.name)}</button><b class="low">${rub(-p.b)}</b></div>`).join(''):'<p class="muted">Долгов нет</p>'}</div>
+  </div>`;
+};
+
+/* ---------- setup ---------- */
+function Setup(){}
+Setup.bar=()=>`<div class="bar"><h2>Настройки</h2></div>`;
+Setup.body=()=>{const c=S.cfg;return `<form id="cfgf" class="panel" style="display:grid;gap:14px;max-width:900px"><div class="grid">
+  <label>Название клиники<input id="c_name" name="name" value="${esc(c.name)}"></label><label>Начало работы, час<input id="c_open" name="open" inputmode="numeric" value="${esc(c.open)}"></label><label>Окончание, час<input id="c_close" name="close" inputmode="numeric" value="${esc(c.close)}"></label><label>Шаг расписания<select id="c_slot" name="slot">${[15,20,30].map(s=>`<option value="${s}"${num(c.slot)===s?' selected':''}>${s} мин</option>`).join('')}</select></label></div>
+  <div class="grid"><label>Врачи: «ФИО; специальность», по одному в строке<textarea id="c_docs" name="docs" rows="5">${esc(c.docs.map(d=>d.n+(d.spec?'; '+d.spec:'')).join('\n'))}</textarea></label><label>Кабинеты, по одному в строке<textarea id="c_chairs" name="chairs" rows="5">${esc(c.chairs.join('\n'))}</textarea></label></div>
+  <div class="row"><button class="btn pri" type="submit">Сохранить настройки</button></div></form>
+  <div class="panel" style="max-width:900px;margin-top:16px;display:grid;gap:10px"><h3>Данные</h3><p class="muted" style="margin:0">${mode==='db'?'Данные хранятся в общей базе этой страницы. Их видят и меняют только сотрудники с доступом «Участник» или выше; у кого доступ только на просмотр, данных не видят.':'Общая база недоступна, поэтому данные хранятся только в этом браузере.'}</p>
+  <div class="row">${isDemo()?'<button class="btn danger" type="button" id="unseed">Удалить пример данных</button>':'<button class="btn" type="button" id="seed">Загрузить пример данных</button>'}</div></div>`};
+document.addEventListener('submit',e=>{if(e.target.id!=='cfgf')return;e.preventDefault();const f=e.target.elements;const lines=v=>v.split('\n').map(s=>s.trim()).filter(Boolean);
+  const o=Math.min(23,Math.max(0,Math.round(num(f.open.value)))),cl=Math.min(24,Math.max(o+1,Math.round(num(f.close.value))));
+  const docs=lines(f.docs.value).map(l=>{const[n,...s]=l.split(';');return{n:n.trim(),spec:s.join(';').trim()}});
+  put('cfg','main',{...S.cfg,name:f.name.value.trim()||'Стоматология',open:o,close:cl,slot:num(f.slot.value)||30,docs:docs.length?docs:[{n:'Врач',spec:''}],chairs:lines(f.chairs.value).length?lines(f.chairs.value):['Кабинет 1']});applyCfg();toast('Настройки сохранены')});
+
+/* ---------- demo ---------- */
+function seed(){
+  if(ro){toast('У вас доступ только на просмотр');return}
+  const PR=[['Т-01','Консультация стоматолога','Терапия',30,1500],['Т-02','Анестезия инфильтрационная','Терапия',10,900],['Т-03','Лечение кариеса, пломба светового отверждения','Терапия',60,6500],['Т-04','Лечение пульпита, 1 канал','Терапия',90,9500],['Т-05','Лечение пульпита, 3 канала','Терапия',120,17000],['Т-06','Временная пломба','Терапия',20,1200],['Г-01','Профессиональная гигиена (ультразвук и Air Flow)','Гигиена',60,7500],['Г-02','Фторирование','Гигиена',20,1500],['Г-03','Отбеливание в кабинете','Гигиена',90,25000],['Х-01','Удаление зуба простое','Хирургия',30,3500],['Х-02','Удаление зуба сложное','Хирургия',60,7500],['Х-03','Удаление зуба мудрости','Хирургия',60,9000],['Х-04','Установка импланта','Хирургия',90,45000],['О-01','Коронка металлокерамическая','Ортопедия',60,18000],['О-02','Коронка из диоксида циркония','Ортопедия',60,32000],['О-03','Керамическая вкладка','Ортопедия',60,28000],['Д-01','Прицельный снимок','Диагностика',10,600],['Д-02','Компьютерная томография','Диагностика',20,3500]];
+  const pr={};PR.forEach(p=>{const id=uid('s');pr[p[0]]={n:p[1],price:p[4],code:p[0]};put('prices',id,{code:p[0],n:p[1],cat:p[2],dur:p[3],price:p[4],demo:true})});
+  const it=(c,tooth)=>({...pr[c],tooth:tooth||'',q:1});
+  [['МТ-01','Композит светоотверждаемый A2, шприц 4 г',6,4,1900,'шт'],['МТ-02','Анестетик артикаин 4%, карпула',42,50,95,'шт'],['МТ-03','Бонд-система, флакон',2,2,3400,'шт'],['МТ-04','Гуттаперчевые штифты, уп.',5,3,650,'уп'],['МТ-05','Эндодонтические файлы, набор',3,4,1450,'наб'],['МТ-06','Перчатки нитриловые M, 100 шт',8,5,690,'уп'],['МТ-07','Маски медицинские, 50 шт',4,5,320,'уп'],['МТ-08','Слюноотсосы, 100 шт',6,3,380,'уп'],['МТ-09','Паста полировочная, туба',3,2,950,'шт'],['МТ-10','Ретракционная нить',2,2,1200,'шт']].forEach(m=>put('stock',uid('m'),{art:m[0],n:m[1],q:m[2],min:m[3],buy:m[4],unit:m[5],demo:true}));
+  const D=S.cfg.docs.map(d=>d.n),dc=i=>D[i%D.length]||'',CH=S.cfg.chairs,day=864e5;
+  const dd=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+  const P=[['Ковалёва Наталья Сергеевна','+7 900 555-14-27','1986-03-12','Лидокаин','',{16:'f',26:'k',36:'c',37:'f',46:'o',48:'r'},[[1,'Т-03',36],[2,'Х-04',46],[3,'О-02',46]]],
+   ['Григорьев Алексей Петрович','+7 900 555-62-08','1979-11-02','','Гипертония, принимает эналаприл',{14:'p',15:'f',25:'f',35:'k',36:'i',47:'c'},[[1,'Т-04',14],[1,'Т-03',47],[2,'О-01',14]]],
+   ['Жукова Дарья Андреевна','+7 900 555-37-91','2001-07-25','','',{18:'o',28:'o',38:'r'},[[1,'Х-03',38],[2,'Г-01','']]],
+   ['Тарасов Михаил Олегович','+7 900 555-80-44','1968-01-30','Пенициллин','',{11:'k',21:'k',24:'o',25:'o',26:'o',45:'pt',46:'f'},[[1,'Х-02',45],[2,'Х-04',25],[2,'Х-04',26]]],
+   ['Сергеева Полина Игоревна','+7 900 555-21-53','1995-09-18','','',{},[]],
+   ['Андреев Иван Викторович','+7 900 555-49-76','1990-05-07','','',{17:'c',27:'f'},[[1,'Т-03',17]]]];
+  const pid=P.map((p,i)=>{const id=uid('p');const teeth={};Object.entries(p[5]).forEach(([n,s])=>teeth[n]={st:s,at:dd(-10)});put('patients',id,{name:p[0],phone:p[1],birth:p[2],allergy:p[3],notes:p[4],teeth,plan:p[6].map(x=>({id:uid('t'),stage:x[0],...pr[x[1]],tooth:String(x[2]),done:false})),created:Date.now()-(i+2)*5*day,demo:true});return id});
+  const VV=[[0,'10:00',60,0,0,'done',[it('Т-02',36),it('Т-03',36)],'К02.1 Кариес дентина, 36',1],[1,'11:30',90,0,1,'came',[it('Т-02',14),it('Т-04',14)],'К04.0 Пульпит, 14',0],[5,'13:00',30,0,0,'conf',[it('Т-01')],'',0],[2,'15:00',60,1,1,'plan',[it('Х-03',38)],'',0],[4,'09:30',60,3,2,'done',[it('Г-01')],'',1],[3,'12:00',60,1,2,'conf',[it('Д-02')],'',0],[2,'17:30',30,3,2,'noshow',[it('Г-02')],'',0]];
+  VV.forEach(v=>{const items=v[6];const t=items.reduce((a,x)=>a+x.price,0);put('visits',uid('v'),{pid:pid[v[0]],date:dd(0),start:v[1],dur:v[2],doc:dc(v[3]),chair:CH[v[4]%CH.length]||'',status:v[5],items,diag:v[7],reason:'',note:'',disc:0,paid:v[8]?t:0,demo:true})});
+  const FUT=[[3,1,'10:00',90,1,[it('Х-02',45)]],[0,2,'14:00',60,0,[it('Т-03',37)]],[1,3,'11:00',60,2,[it('О-01',14)]],[5,1,'16:00',60,0,[it('Т-03',17)]],[4,4,'10:30',90,3,[it('Г-03')]]];
+  FUT.forEach(v=>put('visits',uid('v'),{pid:pid[v[0]],date:dd(v[1]),start:v[2],dur:v[3],doc:dc(v[4]),chair:CH[v[4]%CH.length]||'',status:'plan',items:v[5],diag:'',reason:'',note:'',disc:0,paid:0,demo:true}));
+  const PAST=[[0,-12,0,[it('Т-01'),it('Д-01',36)],'Осмотр, план лечения согласован',1500+600],[1,-20,0,[it('Т-03',15)],'',0],[3,-7,1,[it('Т-01'),it('Д-02')],'',5000],[2,-30,3,[it('Г-01')],'',7500]];
+  PAST.forEach(v=>put('visits',uid('v'),{pid:pid[v[0]],date:dd(v[1]),start:'12:00',dur:60,doc:dc(v[2]),chair:CH[0]||'',status:'done',items:v[3],diag:'',reason:'',note:v[4],disc:0,paid:v[5],demo:true}));
+  ui.pid=pid[0];applyCfg();toast('Пример данных загружен');
+}
+function unseed(){COLS.forEach(c=>Object.entries(S[c]).forEach(([id,x])=>{if(x.demo)del(c,id)}));ui.pid=null;toast('Пример данных удалён')}
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;if(t.closest('dialog'))return;
+  const q=s=>t.closest(s);let el;
+  if(el=q('[data-v]')){const v=S.visits[el.dataset.v];if(v)openVisit({...v,id:el.dataset.v});return}
+  if(el=q('[data-dpick]')){ui.doc=el.dataset.dpick;render();return}
+  if(q('#moreBtn')){$('#more').showModal();return}
+  if(q('#newVisit')||q('[data-newv]')||q('#fab')){openVisit({date:ui.day});return}
+  if(q('#seed')){seed();return}if(q('#unseed')){unseed();return}
+  if(el=q('[data-day]')){ui.day=el.dataset.day;const dp=$('#dPick');if(dp)dp.value=ui.day;render();return}
+  if(el=q('[data-pid]')){ui.pid=el.dataset.pid;ui.tooth=null;if(view!=='patients')location.hash='patients';else render();scrollTo({top:0});return}
+  if(q('[data-back]')){ui.pid=null;render();return}
+  if(el=q('[data-tool]')){ui.tool=el.dataset.tool;render();return}
+  if(el=q('[data-tooth]')){setTooth(el.dataset.tooth);return}
+  if(el=q('[data-editp]')){const p=S.patients[el.dataset.editp];if(p)openPat({...p,id:el.dataset.editp});return}
+  if(el=q('[data-bookp]')){openVisit({pid:el.dataset.bookp,date:iso(new Date())});return}
+  if(el=q('[data-planbook]')){const p=S.patients[el.dataset.planbook];const open=(p.plan||[]).filter(x=>!x.done);const st=Math.min(...open.map(x=>num(x.stage)||1));const items=open.filter(x=>(num(x.stage)||1)===st).map(x=>({n:x.n,tooth:x.tooth,q:1,price:x.price,code:x.code||''}));openVisit({pid:el.dataset.planbook,date:iso(new Date()),items,dur:Math.max(30,items.length*45)});return}
+  if(el=q('[data-pladd]')){const p=S.patients[el.dataset.pladd];const n=$('#plS').value.trim();if(!n){toast('Выберите услугу');return}const pr=list('prices').find(x=>x.n===n);put('patients',el.dataset.pladd,{...p,plan:[...(p.plan||[]),{id:uid('t'),stage:num($('#plE').value)||1,n,price:pr?num(pr.price):0,code:pr?.code||'',tooth:$('#plT').value.trim(),done:false}]});return}
+  if(el=q('[data-pdel]')){const p=S.patients[ui.pid];const plan=[...p.plan];const [rm]=plan.splice(+el.dataset.pdel,1);put('patients',ui.pid,{...p,plan});const pid=ui.pid;toast('Убрано из плана',()=>{const q2=S.patients[pid];put('patients',pid,{...q2,plan:[...q2.plan,rm]})});return}
+  if(el=q('[data-prnew]')){openSimple('prices',{});return}
+  if(el=q('[data-pr]')){openSimple('prices',{...S.prices[el.dataset.pr],id:el.dataset.pr});return}
+  if(el=q('[data-stnew]')){openSimple('stock',{unit:'шт',q:0,min:1});return}
+  if(el=q('[data-st]')){openSimple('stock',{...S.stock[el.dataset.st],id:el.dataset.st});return}
+  const pc=q('.pcol');if(pc&&t===pc){const SL=num(S.cfg.slot)||30;openVisit({date:ui.day,start:hm(num(S.cfg.open)*60+Math.floor(e.offsetY/30)*SL),doc:pc.dataset.doc});return}
+});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.pdone!==undefined&&!el.closest('dialog')){const p=S.patients[ui.pid];const plan=p.plan.map((x,i)=>i===+el.dataset.pdone?{...x,done:el.checked}:x);put('patients',ui.pid,{...p,plan})}});
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({v:vdraft&&vd.open?vdraft:null,pid:ui.pid}));
+hot?.ready?.(d=>{if(d?.pid)ui.pid=d.pid;if(d?.v){const go=()=>ready()?openVisit(d.v):setTimeout(go,300);go()}});
+$('#more').addEventListener('click',e=>{if(e.target.closest('[data-mclose]'))$('#more').close()});
+applyCfg();boot();
+}
+</script>
+</body>
+</html>
